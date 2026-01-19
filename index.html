@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahorcadito Escolar - Cultura General</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Condiment&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Pantalla de selección de grado -->
+        <div id="gradeSelector" class="screen">
+            <h1>🎓 Ahorcadito Escolar - Cultura General</h1>
+            <p>Selecciona tu grado para comenzar:</p>
+            <div class="grade-buttons">
+                <button class="btn-grade" onclick="startGame(1)">1°</button>
+                <button class="btn-grade" onclick="startGame(2)">2°</button>
+                <button class="btn-grade" onclick="startGame(3)">3°</button>
+                <button class="btn-grade" onclick="startGame(4)">4°</button>
+                <button class="btn-grade" onclick="startGame(5)">5°</button>
+                <button class="btn-grade" onclick="startGame(6)">6°</button>
+                <button class="btn-grade" onclick="startGame(7)">7°</button>
+                <button class="btn-grade" onclick="startGame(8)">8°</button>
+                <button class="btn-grade" onclick="startGame(9)">9°</button>
+                <button class="btn-grade" onclick="startGame(10)">10°</button>
+                <button class="btn-grade" onclick="startGame(11)">11°</button>
+            </div>
+        </div>
+
+        <!-- Pantalla del juego -->
+        <div id="gameScreen" class="screen hidden">
+            <div class="header">
+                <h1>Ahorcadito Escolar</h1>
+                <div class="info">
+                    <span>Grado: <strong id="currentGrade"></strong></span>
+                    <span>Puntos: <strong id="points">0</strong></span>
+                    <span>Errores: <strong id="errors">0</strong>/6</span>
+                </div>
+            </div>
+
+            <div class="game-content">
+                <!-- Dibujo del ahorcado -->
+                <div class="hangman-container">
+                    <svg id="hangmanSvg" class="hangman" viewBox="0 0 200 250" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Estructura -->
+                        <line x1="20" y1="230" x2="150" y2="230" stroke="black" stroke-width="4"/>
+                        <line x1="50" y1="230" x2="50" y2="20" stroke="black" stroke-width="4"/>
+                        <line x1="50" y1="20" x2="130" y2="20" stroke="black" stroke-width="4"/>
+                        <line x1="130" y1="20" x2="130" y2="50" stroke="black" stroke-width="4"/>
+                        
+                        <!-- Cabeza -->
+                        <circle id="head" cx="130" cy="70" r="20" stroke="black" stroke-width="2" fill="none" class="hidden"/>
+                        
+                        <!-- Cuerpo -->
+                        <line id="body" x1="130" y1="90" x2="130" y2="150" stroke="black" stroke-width="2" class="hidden"/>
+                        
+                        <!-- Brazo izquierdo -->
+                        <line id="leftArm" x1="130" y1="110" x2="100" y2="130" stroke="black" stroke-width="2" class="hidden"/>
+                        
+                        <!-- Brazo derecho -->
+                        <line id="rightArm" x1="130" y1="110" x2="160" y2="130" stroke="black" stroke-width="2" class="hidden"/>
+                        
+                        <!-- Pierna izquierda -->
+                        <line id="leftLeg" x1="130" y1="150" x2="110" y2="180" stroke="black" stroke-width="2" class="hidden"/>
+                        
+                        <!-- Pierna derecha -->
+                        <line id="rightLeg" x1="130" y1="150" x2="150" y2="180" stroke="black" stroke-width="2" class="hidden"/>
+                    </svg>
+                </div>
+
+                <!-- Palabra a adivinar -->
+                <div class="word-section">
+                    <div id="wordDisplay" class="word-display"></div>
+                    <p id="category" class="category"></p>
+                </div>
+
+                <!-- Botones de ayuda -->
+                <div class="help-buttons">
+                    <button class="btn-help" id="btnHintCategory" onclick="showHint('category')">💡 Categoría</button>
+                    <button class="btn-help" id="btnHintLetter" onclick="showHint('letter')">💡 Revelar Letra</button>
+                </div>
+
+                <!-- Letras disponibles -->
+                <div class="letters-section">
+                    <p>Selecciona una letra:</p>
+                    <div id="lettersContainer" class="letters-container"></div>
+                </div>
+
+                <!-- Mensaje de resultado -->
+                <div id="resultMessage" class="result-message hidden"></div>
+
+                <!-- Botones de control -->
+                <div class="buttons-control">
+                    <button class="btn-action" onclick="newGame()">🔄 Nueva Palabra</button>
+                    <button class="btn-action btn-back" onclick="backToGrades()">↩️ Cambiar Grado</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal personalizado -->
+    <div id="customModal" class="custom-modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Notificación</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="modalMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn" onclick="closeModal()">Aceptar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
